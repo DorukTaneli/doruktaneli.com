@@ -21,22 +21,13 @@ That is useful, but when moving from a demo to production, I find the bottom lay
 
 <Image src={img} alt="" />
 
-Most AI agent diagrams focus on models, memory, tools, and runtimes.
-
-That is useful, but when moving from a demo to production, I find the bottom layer more important: the cross-cutting systems that help you monitor, evaluate, debug, and keep the agent safe.
-
 I like to summarize this layer as **EGO**:
 
-* **Evaluation**: Does the agent actually work?
-* **Guardrails**: Does it stay within acceptable boundaries?
-* **Observability**: Can we see what happened?
+* **Evaluation**: Does the agent actually work? <br />
+feedback, evals, quality checks, performance monitoring, and drift detection
 
-Evaluation covers feedback, evals, quality checks, performance monitoring, and drift detection.
+* **Guardrails**: Does it stay within acceptable boundaries? <br />
+safety, moderation, security, policy, permissions, and risk controls
 
-Guardrails cover safety, moderation, security, policy, permissions, and risk controls.
-
-Observability covers tracing, debugging, sessions, logs, cost, usage, and latency.
-
-A demo can work without EGO.
-
-A production AI system probably cannot.
+* **Observability**: Can we see what happened? <br />
+tracing, debugging, sessions, logs, cost, usage, and latency
