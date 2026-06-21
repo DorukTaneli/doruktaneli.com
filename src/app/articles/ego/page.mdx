@@ -1,0 +1,42 @@
+import { ArticleLayout } from '@/components/ArticleLayout'
+import img from './the-ai-agent-stack-explained.jpg'
+
+export const article = {
+  author: 'Doruk Taneli',
+  date: '2026-06-21',
+  title: 'EGO: A Simple Production Checklist for AI Agents',
+  description: 'Evaluation, Guardrails, Observability',
+}
+
+export const metadata = {
+  title: article.title,
+  description: article.description,
+}
+
+export default (props) => <ArticleLayout article={article} {...props} />
+
+Most AI agent diagrams focus on models, memory, tools, and runtimes.
+
+That is useful, but when moving from a demo to production, I find the bottom layer more important: the cross-cutting systems that help you monitor, evaluate, debug, and keep the agent safe.
+
+<Image src={img} alt="" />
+
+Most AI agent diagrams focus on models, memory, tools, and runtimes.
+
+That is useful, but when moving from a demo to production, I find the bottom layer more important: the cross-cutting systems that help you monitor, evaluate, debug, and keep the agent safe.
+
+I like to summarize this layer as **EGO**:
+
+* **Evaluation**: Does the agent actually work?
+* **Guardrails**: Does it stay within acceptable boundaries?
+* **Observability**: Can we see what happened?
+
+Evaluation covers feedback, evals, quality checks, performance monitoring, and drift detection.
+
+Guardrails cover safety, moderation, security, policy, permissions, and risk controls.
+
+Observability covers tracing, debugging, sessions, logs, cost, usage, and latency.
+
+A demo can work without EGO.
+
+A production AI system probably cannot.
