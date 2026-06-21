@@ -9,12 +9,14 @@ import {
   GitHubIcon,
   InstagramIcon,
   LinkedInIcon,
-  XIcon,
 } from '@/components/SocialIcons'
-import logoAirbnb from '@/images/logos/airbnb.svg'
-import logoFacebook from '@/images/logos/facebook.svg'
-import logoPlanetaria from '@/images/logos/planetaria.svg'
-import logoStarbucks from '@/images/logos/starbucks.svg'
+import logoAkelius from '@/images/logos/akelius.jpg'
+import logoCocaCola from '@/images/logos/coca-cola.png'
+import logoCrsSoft from '@/images/logos/crs-soft.png'
+import logoLidl from '@/images/logos/lidl.svg'
+import logoOctaiPipe from '@/images/logos/octaipipe.png'
+import logoTyf from '@/images/logos/tyf.png'
+import logoZalando from '@/images/logos/zalando.png'
 import image1 from '@/images/photos/image-1.jpg'
 import image2 from '@/images/photos/image-2.jpg'
 import image3 from '@/images/photos/image-3.jpg'
@@ -145,6 +147,8 @@ interface Role {
   company: string
   title: string
   logo: ImageProps['src']
+  logoVariant?: 'fullBleed'
+  logoClassName?: string
   start: string | { label: string; dateTime: string }
   end: string | { label: string; dateTime: string }
 }
@@ -157,11 +161,23 @@ function Role({ role }: { role: Role }) {
 
   let endLabel = typeof role.end === 'string' ? role.end : role.end.label
   let endDate = typeof role.end === 'string' ? role.end : role.end.dateTime
+  let isSameDate = startDate === endDate
 
   return (
     <li className="flex gap-4">
-      <div className="relative mt-1 flex h-10 w-10 flex-none items-center justify-center rounded-full shadow-md ring-1 shadow-zinc-800/5 ring-zinc-900/5 dark:border dark:border-zinc-700/50 dark:bg-zinc-800 dark:ring-0">
-        <Image src={role.logo} alt="" className="h-7 w-7" unoptimized />
+      <div
+        className={clsx(
+          'relative mt-0.5 flex h-11 w-11 flex-none items-center justify-center overflow-hidden rounded-lg bg-white p-1.5 shadow-md ring-1 shadow-zinc-800/5 ring-zinc-900/10 dark:ring-white/10',
+          role.logoVariant === 'fullBleed' &&
+            'bg-transparent! p-0! shadow-none! ring-0! outline-0!',
+        )}
+      >
+        <Image
+          src={role.logo}
+          alt=""
+          sizes="44px"
+          className={clsx('h-full w-full object-contain', role.logoClassName)}
+        />
       </div>
       <dl className="flex flex-auto flex-wrap gap-x-2">
         <dt className="sr-only">Company</dt>
@@ -175,11 +191,19 @@ function Role({ role }: { role: Role }) {
         <dt className="sr-only">Date</dt>
         <dd
           className="ml-auto text-xs text-zinc-400 dark:text-zinc-500"
-          aria-label={`${startLabel} until ${endLabel}`}
+          aria-label={
+            isSameDate ? startLabel : `${startLabel} until ${endLabel}`
+          }
         >
-          <time dateTime={startDate}>{startLabel}</time>{' '}
-          <span aria-hidden="true">—</span>{' '}
-          <time dateTime={endDate}>{endLabel}</time>
+          {isSameDate ? (
+            <time dateTime={startDate}>{startLabel}</time>
+          ) : (
+            <>
+              <time dateTime={startDate}>{startLabel}</time>{' '}
+              <span aria-hidden="true">—</span>{' '}
+              <time dateTime={endDate}>{endLabel}</time>
+            </>
+          )}
         </dd>
       </dl>
     </li>
@@ -189,35 +213,66 @@ function Role({ role }: { role: Role }) {
 function Resume() {
   let resume: Array<Role> = [
     {
-      company: 'Planetaria',
-      title: 'CEO',
-      logo: logoPlanetaria,
-      start: '2019',
-      end: {
-        label: 'Present',
-        dateTime: new Date().getFullYear().toString(),
-      },
+      company: 'Akelius',
+      title: 'AI Engineering Team Lead',
+      logo: logoAkelius,
+      logoClassName: 'scale-[1.7]',
+      start: '2024',
+      end: '2026',
     },
     {
-      company: 'Airbnb',
-      title: 'Product Designer',
-      logo: logoAirbnb,
-      start: '2014',
+      company: 'Akelius',
+      title: 'Software Engineer',
+      logo: logoAkelius,
+      logoClassName: 'scale-[1.7]',
+      start: '2023',
+      end: '2024',
+    },
+    {
+      company: 'Lidl',
+      title: 'Software and AI Engineer',
+      logo: logoLidl,
+      logoVariant: 'fullBleed',
+      start: '2023',
+      end: '2023',
+    },
+    {
+      company: 'Zalando',
+      title: 'Software Engineer',
+      logo: logoZalando,
+      start: '2021',
+      end: '2022',
+    },
+    {
+      company: 'OctaiPipe',
+      title: 'Machine Learning Researcher',
+      logo: logoOctaiPipe,
+      logoClassName: 'scale-125',
+      start: '2021',
+      end: '2021',
+    },
+    {
+      company: 'Crs Soft',
+      title: 'Software Engineer Intern',
+      logo: logoCrsSoft,
+      start: '2019',
       end: '2019',
     },
     {
-      company: 'Facebook',
-      title: 'iOS Software Engineer',
-      logo: logoFacebook,
-      start: '2011',
-      end: '2014',
+      company: 'Coca-Cola',
+      title: 'Software Engineer Intern',
+      logo: logoCocaCola,
+      logoVariant: 'fullBleed',
+      start: '2018',
+      end: '2018',
     },
     {
-      company: 'Starbucks',
-      title: 'Shift Supervisor',
-      logo: logoStarbucks,
-      start: '2008',
-      end: '2011',
+      company: 'Turkish Sailing Federation',
+      title: 'Sailor in Turkish National Team',
+      logo: logoTyf,
+      logoClassName: 'scale-125',
+      start: '2012',
+      end: '2015',
     },
   ]
 
