@@ -280,9 +280,19 @@ export default async function Home() {
             Hi, I&#39;m Doruk!
           </h1>
           <p className="mt-6 text-base text-zinc-600 dark:text-zinc-400">
-            Software engineer and AI team lead who takes product ideas from zero to funded teams. At Akelius, initiated the AI project and built its backend and infrastructure end-to-end. Proved user adoption to leadership, secured investment, then hired and led the team scaling it.</p>
+            Software engineer and AI team lead who takes product ideas from zero
+            to funded teams. At Akelius, initiated the AI project and built its
+            backend and infrastructure end-to-end. Proved user adoption to
+            leadership, secured investment, then hired and led the team scaling
+            it.
+          </p>
           <div className="mt-6 flex gap-6">
             {/*<SocialLink href="#" aria-label="Follow on X" icon={XIcon} />*/}
+            <SocialLink
+              href="mailto:doruktaneli@gmail.com"
+              aria-label="doruktaneli@gmail.com"
+              icon={MailIcon}
+            />
             <SocialLink
               href="https://www.instagram.com/doruktaneli"
               aria-label="Follow on Instagram"
