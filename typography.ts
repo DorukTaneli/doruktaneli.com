@@ -78,7 +78,7 @@ export default {
           },
           p: {
             marginTop: theme('spacing.7'),
-            marginBottom: theme('spacing.7'),
+            marginBottom: theme('spacing.2'),
           },
 
           // Headings
@@ -169,12 +169,14 @@ export default {
             listStyleType: 'decimal',
           },
           'ul, ol': {
-            paddingLeft: theme('spacing.6'),
+            marginTop: theme('spacing.1'),
+            marginBottom: theme('spacing.1'),
+            paddingLeft: theme('spacing.5'),
           },
           li: {
-            marginTop: theme('spacing.6'),
-            marginBottom: theme('spacing.6'),
-            paddingLeft: theme('spacing[3.5]'),
+            marginTop: theme('spacing.2'),
+            marginBottom: theme('spacing.2'),
+            paddingLeft: theme('spacing.1'),
           },
           'li::marker': {
             fontSize: theme('fontSize.sm')[0],
@@ -219,8 +221,8 @@ export default {
 
           // Horizontal rules
           hr: {
-            marginTop: theme('spacing.20'),
-            marginBottom: theme('spacing.20'),
+            marginTop: theme('spacing.12'),
+            marginBottom: theme('spacing.12'),
             borderTopWidth: '1px',
             borderColor: 'var(--tw-prose-hr)',
             '@variant lg': {
