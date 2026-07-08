@@ -186,6 +186,33 @@ function Newsletter() {
   )
 }
 
+function LogoTile({
+  logo,
+  variant,
+  className,
+}: {
+  logo: ImageProps['src']
+  variant?: 'fullBleed'
+  className?: string
+}) {
+  return (
+    <div
+      className={clsx(
+        'relative mt-0.5 flex h-11 w-11 flex-none items-center justify-center overflow-hidden rounded-lg bg-white p-1.5 shadow-md ring-1 shadow-zinc-800/5 ring-zinc-900/10 dark:ring-white/10',
+        variant === 'fullBleed' &&
+          'bg-transparent! p-0! shadow-none! ring-0! outline-0!',
+      )}
+    >
+      <Image
+        src={logo}
+        alt=""
+        sizes="44px"
+        className={clsx('h-full w-full object-contain', className)}
+      />
+    </div>
+  )
+}
+
 interface Role {
   company: string
   title: string
@@ -208,20 +235,11 @@ function Role({ role }: { role: Role }) {
 
   return (
     <li className="flex gap-4">
-      <div
-        className={clsx(
-          'relative mt-0.5 flex h-11 w-11 flex-none items-center justify-center overflow-hidden rounded-lg bg-white p-1.5 shadow-md ring-1 shadow-zinc-800/5 ring-zinc-900/10 dark:ring-white/10',
-          role.logoVariant === 'fullBleed' &&
-            'bg-transparent! p-0! shadow-none! ring-0! outline-0!',
-        )}
-      >
-        <Image
-          src={role.logo}
-          alt=""
-          sizes="44px"
-          className={clsx('h-full w-full object-contain', role.logoClassName)}
-        />
-      </div>
+      <LogoTile
+        logo={role.logo}
+        variant={role.logoVariant}
+        className={role.logoClassName}
+      />
       <dl className="flex flex-auto flex-wrap gap-x-2">
         <dt className="sr-only">Company</dt>
         <dd className="w-full flex-none text-sm font-medium text-zinc-900 dark:text-zinc-100">
@@ -344,29 +362,12 @@ interface Contribution {
   href: string
   logo: ImageProps['src']
   logoVariant?: 'fullBleed'
-  logoClassName?: string
 }
 
 function Contribution({ contribution }: { contribution: Contribution }) {
   return (
     <li className="flex gap-4">
-      <div
-        className={clsx(
-          'relative mt-0.5 flex h-11 w-11 flex-none items-center justify-center overflow-hidden rounded-lg bg-white p-1.5 shadow-md ring-1 shadow-zinc-800/5 ring-zinc-900/10 dark:ring-white/10',
-          contribution.logoVariant === 'fullBleed' &&
-            'bg-transparent! p-0! shadow-none! ring-0! outline-0!',
-        )}
-      >
-        <Image
-          src={contribution.logo}
-          alt=""
-          sizes="44px"
-          className={clsx(
-            'h-full w-full object-contain',
-            contribution.logoClassName,
-          )}
-        />
-      </div>
+      <LogoTile logo={contribution.logo} variant={contribution.logoVariant} />
       <dl className="flex flex-auto flex-wrap gap-x-2">
         <dt className="sr-only">Project</dt>
         <dd className="w-full flex-none text-sm font-medium text-zinc-900 dark:text-zinc-100">
