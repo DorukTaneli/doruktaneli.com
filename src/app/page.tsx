@@ -387,14 +387,14 @@ function OpenSource() {
   let contributions: Array<Contribution> = [
     {
       project: 'Unsloth',
-      description: 'Fine-tuning and reinforcement learning for LLMs',
+      description: 'Fast LLM fine-tuning',
       href: 'https://unsloth.ai/',
       logo: logoUnsloth,
       logoVariant: 'fullBleed',
     },
     {
       project: 'Jan',
-      description: 'Open-source ChatGPT alternative that runs offline',
+      description: 'Local AI assistant',
       href: 'https://www.jan.ai/',
       logo: logoJan,
     },
