@@ -13,9 +13,11 @@ import {
 import logoAkelius from '@/images/logos/akelius.jpg'
 import logoCocaCola from '@/images/logos/coca-cola.png'
 import logoCrsSoft from '@/images/logos/crs-soft.png'
+import logoJan from '@/images/logos/jan.png'
 import logoLidl from '@/images/logos/lidl.svg'
 import logoOctaiPipe from '@/images/logos/octaipipe.png'
 import logoTyf from '@/images/logos/tyf.png'
+import logoUnsloth from '@/images/logos/unsloth.png'
 import logoZalando from '@/images/logos/zalando.png'
 import image1 from '@/images/photos/image-1.jpg'
 import image2 from '@/images/photos/image-2.jpg'
@@ -65,6 +67,47 @@ function BriefcaseIcon(props: React.ComponentPropsWithoutRef<'svg'>) {
       />
       <path
         d="M3 14.25h6.249c.484 0 .952-.002 1.316.319l.777.682a.996.996 0 0 0 1.316 0l.777-.682c.364-.32.832-.319 1.316-.319H21M8.75 6.5V4.75a2 2 0 0 1 2-2h2.5a2 2 0 0 1 2 2V6.5"
+        className="stroke-zinc-400 dark:stroke-zinc-500"
+      />
+    </svg>
+  )
+}
+
+function PullRequestIcon(props: React.ComponentPropsWithoutRef<'svg'>) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      strokeWidth="1.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      {...props}
+    >
+      <circle
+        cx="6.75"
+        cy="6"
+        r="2.25"
+        className="fill-zinc-100 stroke-zinc-400 dark:fill-zinc-100/10 dark:stroke-zinc-500"
+      />
+      <circle
+        cx="6.75"
+        cy="18"
+        r="2.25"
+        className="fill-zinc-100 stroke-zinc-400 dark:fill-zinc-100/10 dark:stroke-zinc-500"
+      />
+      <circle
+        cx="17.25"
+        cy="18"
+        r="2.25"
+        className="fill-zinc-100 stroke-zinc-400 dark:fill-zinc-100/10 dark:stroke-zinc-500"
+      />
+      <path
+        d="M6.75 8.25v7.5M13.5 6h1.75a2 2 0 0 1 2 2v7.75"
+        className="stroke-zinc-400 dark:stroke-zinc-500"
+      />
+      <path
+        d="m15 4.25-1.75 1.75L15 7.75"
         className="stroke-zinc-400 dark:stroke-zinc-500"
       />
     </svg>
@@ -143,6 +186,33 @@ function Newsletter() {
   )
 }
 
+function LogoTile({
+  logo,
+  variant,
+  className,
+}: {
+  logo: ImageProps['src']
+  variant?: 'fullBleed'
+  className?: string
+}) {
+  return (
+    <div
+      className={clsx(
+        'relative mt-0.5 flex h-11 w-11 flex-none items-center justify-center overflow-hidden rounded-lg bg-white p-1.5 shadow-md ring-1 shadow-zinc-800/5 ring-zinc-900/10 dark:ring-white/10',
+        variant === 'fullBleed' &&
+          'bg-transparent! p-0! shadow-none! ring-0! outline-0!',
+      )}
+    >
+      <Image
+        src={logo}
+        alt=""
+        sizes="44px"
+        className={clsx('h-full w-full object-contain', className)}
+      />
+    </div>
+  )
+}
+
 interface Role {
   company: string
   title: string
@@ -165,20 +235,11 @@ function Role({ role }: { role: Role }) {
 
   return (
     <li className="flex gap-4">
-      <div
-        className={clsx(
-          'relative mt-0.5 flex h-11 w-11 flex-none items-center justify-center overflow-hidden rounded-lg bg-white p-1.5 shadow-md ring-1 shadow-zinc-800/5 ring-zinc-900/10 dark:ring-white/10',
-          role.logoVariant === 'fullBleed' &&
-            'bg-transparent! p-0! shadow-none! ring-0! outline-0!',
-        )}
-      >
-        <Image
-          src={role.logo}
-          alt=""
-          sizes="44px"
-          className={clsx('h-full w-full object-contain', role.logoClassName)}
-        />
-      </div>
+      <LogoTile
+        logo={role.logo}
+        variant={role.logoVariant}
+        className={role.logoClassName}
+      />
       <dl className="flex flex-auto flex-wrap gap-x-2">
         <dt className="sr-only">Company</dt>
         <dd className="w-full flex-none text-sm font-medium text-zinc-900 dark:text-zinc-100">
@@ -295,6 +356,66 @@ function Resume() {
   )
 }
 
+interface Contribution {
+  project: string
+  description: string
+  href: string
+  logo: ImageProps['src']
+  logoVariant?: 'fullBleed'
+}
+
+function Contribution({ contribution }: { contribution: Contribution }) {
+  return (
+    <li className="flex gap-4">
+      <LogoTile logo={contribution.logo} variant={contribution.logoVariant} />
+      <dl className="flex flex-auto flex-wrap gap-x-2">
+        <dt className="sr-only">Project</dt>
+        <dd className="w-full flex-none text-sm font-medium text-zinc-900 dark:text-zinc-100">
+          <Link href={contribution.href} target="_blank" rel="noopener">
+            {contribution.project}
+          </Link>
+        </dd>
+        <dt className="sr-only">Description</dt>
+        <dd className="text-xs text-zinc-500 dark:text-zinc-400">
+          {contribution.description}
+        </dd>
+      </dl>
+    </li>
+  )
+}
+
+function OpenSource() {
+  let contributions: Array<Contribution> = [
+    {
+      project: 'Unsloth',
+      description: 'Fast LLM fine-tuning',
+      href: 'https://unsloth.ai/',
+      logo: logoUnsloth,
+      logoVariant: 'fullBleed',
+    },
+    {
+      project: 'Jan',
+      description: 'Local AI assistant',
+      href: 'https://www.jan.ai/',
+      logo: logoJan,
+    },
+  ]
+
+  return (
+    <div className="rounded-2xl border border-zinc-100 p-6 dark:border-zinc-700/40">
+      <h2 className="flex text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+        <PullRequestIcon className="h-6 w-6 flex-none" />
+        <span className="ml-3">Open Source Contributions</span>
+      </h2>
+      <ol className="mt-6 space-y-4">
+        {contributions.map((contribution, contributionIndex) => (
+          <Contribution key={contributionIndex} contribution={contribution} />
+        ))}
+      </ol>
+    </div>
+  )
+}
+
 function Photos() {
   let rotations = ['rotate-2', '-rotate-2', 'rotate-2', 'rotate-2', '-rotate-2']
 
@@ -377,6 +498,7 @@ export default async function Home() {
           <div className="space-y-10 lg:pl-16 xl:pl-24">
             {/*<Newsletter />*/}
             <Resume />
+            <OpenSource />
           </div>
         </div>
       </Container>
