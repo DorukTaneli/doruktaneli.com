@@ -16,6 +16,7 @@ import logoCrsSoft from '@/images/logos/crs-soft.png'
 import logoJan from '@/images/logos/jan.png'
 import logoLidl from '@/images/logos/lidl.svg'
 import logoOctaiPipe from '@/images/logos/octaipipe.png'
+import logoRoadmapSh from '@/images/logos/roadmap-sh.svg'
 import logoTyf from '@/images/logos/tyf.png'
 import logoUnsloth from '@/images/logos/unsloth.png'
 import logoZalando from '@/images/logos/zalando.png'
@@ -398,6 +399,12 @@ function OpenSource() {
       description: 'Local AI assistant',
       href: 'https://www.jan.ai/',
       logo: logoJan,
+    },
+    {
+      project: 'Roadmap.sh',
+      description: 'AI Engineer Roadmap',
+      href: 'https://roadmap.sh/ai-engineer',
+      logo: logoRoadmapSh,
     },
   ]
 
