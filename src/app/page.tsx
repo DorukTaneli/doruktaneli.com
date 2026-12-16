@@ -278,16 +278,18 @@ function Role({ role }: { role: Role }) {
   )
 }
 
+const currentRole: Role = {
+  company: 'Personio',
+  title: 'AI Engineer',
+  logo: logoPersonio,
+  logoVariant: 'fullBleed',
+  start: '2026',
+  end: 'Present',
+}
+
 function Resume() {
   let resume: Array<Role> = [
-    {
-      company: 'Personio',
-      title: 'AI Engineer',
-      logo: logoPersonio,
-      logoVariant: 'fullBleed',
-      start: '2026',
-      end: 'Present',
-    },
+    currentRole,
     {
       company: 'Circula',
       title: 'AI Engineer',
@@ -474,11 +476,34 @@ function Photos() {
   )
 }
 
+const profiles = {
+  instagram: 'https://www.instagram.com/doruktaneli',
+  github: 'https://github.com/DorukTaneli',
+  linkedin: 'https://www.linkedin.com/in/doruktaneli/',
+}
+
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Doruk Taneli',
+  url: process.env.NEXT_PUBLIC_SITE_URL,
+  jobTitle: currentRole.title,
+  worksFor: { '@type': 'Organization', name: currentRole.company },
+  sameAs: Object.values(profiles),
+  knowsAbout: ['Software engineering', 'Artificial intelligence'],
+}
+
 export default async function Home() {
   let articles = (await getAllArticles()).slice(0, 4)
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(person).replace(/</g, '\\u003c'),
+        }}
+      />
       <Container className="mt-9">
         <div className="max-w-2xl">
           <h1 className="text-4xl font-bold tracking-tight text-zinc-800 sm:text-5xl dark:text-zinc-100">
@@ -499,17 +524,17 @@ export default async function Home() {
               icon={MailIcon}
             />
             <SocialLink
-              href="https://www.instagram.com/doruktaneli"
+              href={profiles.instagram}
               aria-label="Follow on Instagram"
               icon={InstagramIcon}
             />
             <SocialLink
-              href="https://github.com/DorukTaneli"
+              href={profiles.github}
               aria-label="Follow on GitHub"
               icon={GitHubIcon}
             />
             <SocialLink
-              href="https://www.linkedin.com/in/doruktaneli/"
+              href={profiles.linkedin}
               aria-label="Follow on LinkedIn"
               icon={LinkedInIcon}
             />
