@@ -509,13 +509,18 @@ export default async function Home() {
           <h1 className="text-4xl font-bold tracking-tight text-zinc-800 sm:text-5xl dark:text-zinc-100">
             Hi, I&#39;m Doruk!
           </h1>
-          <p className="mt-6 text-base text-zinc-600 dark:text-zinc-400">
-            Software engineer and AI team lead who takes product ideas from zero
-            to funded teams. At Akelius, initiated the AI project and built its
-            backend and infrastructure end-to-end. Proved user adoption to
-            leadership, secured investment, then hired and led the team scaling
-            it.
-          </p>
+          <div className="mt-6 space-y-4 text-base text-zinc-600 dark:text-zinc-400">
+            <p>I&#39;m a Software and AI Engineer based in Berlin.</p>
+            <p>
+              Previously at Akelius Languages, I started the AI initiative from
+              scratch and built the first version. I secured funding by
+              demonstrating user adoption, then hired and led the AI team.
+            </p>
+            <p>
+              I&#39;m also a six-time Turkish sailing champion and a former member
+              of the national team!
+            </p>
+          </div>
           <div className="mt-6 flex gap-6">
             {/*<SocialLink href="#" aria-label="Follow on X" icon={XIcon} />*/}
             <SocialLink
