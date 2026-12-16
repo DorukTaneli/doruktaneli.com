@@ -1,0 +1,1 @@
+- `/feed.xml` is known to return 500 on Vercel previews. Verify RSS on production.
