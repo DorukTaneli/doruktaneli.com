@@ -11,11 +11,13 @@ import {
   LinkedInIcon,
 } from '@/components/SocialIcons'
 import logoAkelius from '@/images/logos/akelius.jpg'
+import logoCircula from '@/images/logos/circula.jpg'
 import logoCocaCola from '@/images/logos/coca-cola.png'
 import logoCrsSoft from '@/images/logos/crs-soft.png'
 import logoJan from '@/images/logos/jan.png'
 import logoLidl from '@/images/logos/lidl.svg'
 import logoOctaiPipe from '@/images/logos/octaipipe.png'
+import logoPersonio from '@/images/logos/personio.jpg'
 import logoRoadmapSh from '@/images/logos/roadmap-sh.svg'
 import logoTyf from '@/images/logos/tyf.png'
 import logoUnsloth from '@/images/logos/unsloth.png'
@@ -263,7 +265,11 @@ function Role({ role }: { role: Role }) {
             <>
               <time dateTime={startDate}>{startLabel}</time>{' '}
               <span aria-hidden="true">—</span>{' '}
-              <time dateTime={endDate}>{endLabel}</time>
+              {endLabel === 'Present' ? (
+                endLabel
+              ) : (
+                <time dateTime={endDate}>{endLabel}</time>
+              )}
             </>
           )}
         </dd>
@@ -274,6 +280,22 @@ function Role({ role }: { role: Role }) {
 
 function Resume() {
   let resume: Array<Role> = [
+    {
+      company: 'Personio',
+      title: 'AI Engineer',
+      logo: logoPersonio,
+      logoVariant: 'fullBleed',
+      start: '2026',
+      end: 'Present',
+    },
+    {
+      company: 'Circula',
+      title: 'AI Engineer',
+      logo: logoCircula,
+      logoClassName: 'scale-125',
+      start: '2026',
+      end: '2026',
+    },
     {
       company: 'Akelius',
       title: 'AI Engineering Team Lead',
