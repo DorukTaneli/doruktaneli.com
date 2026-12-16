@@ -264,7 +264,7 @@ function Role({ role }: { role: Role }) {
           ) : (
             <>
               <time dateTime={startDate}>{startLabel}</time>{' '}
-              <span aria-hidden="true">—</span>{' '}
+              <span aria-hidden="true">–</span>{' '}
               {endLabel === 'Present' ? (
                 endLabel
               ) : (
