@@ -5,6 +5,7 @@ import { LogoTile } from '@/components/LogoTile'
 import { SimpleLayout } from '@/components/SimpleLayout'
 import lidlyLogo from '@/images/logos/lidly.png'
 import vezLogo from '@/images/logos/vez.svg'
+import windPatternsLogo from '@/images/logos/windpatterns.png'
 
 function Collaborator({ name, profile }: { name: string; profile: string }) {
   return (
@@ -21,6 +22,17 @@ function Collaborator({ name, profile }: { name: string; profile: string }) {
 }
 
 const projects = [
+  {
+    name: 'WindPatterns',
+    description:
+      'After years of competing for the Turkish national sailing team, I returned as an engineer to help them gain a competitive edge through software, data, and AI.',
+    link: {
+      href: 'https://www.linkedin.com/company/windpatterns/',
+      label: 'LinkedIn',
+    },
+    logo: windPatternsLogo,
+    logoClassName: 'scale-125',
+  },
   {
     name: 'lidly',
     description:
@@ -80,7 +92,7 @@ function LinkIcon(props: React.ComponentPropsWithoutRef<'svg'>) {
 }
 
 const intro =
-  'A Mac utility, our first startup, my sailing research, and a party game for friends.'
+  'Sailing projects, a Mac utility, our first startup, and a party game for friends.'
 
 export const metadata: Metadata = {
   title: 'Projects',
