@@ -4,6 +4,21 @@ import { Card } from '@/components/Card'
 import { LogoTile } from '@/components/LogoTile'
 import { SimpleLayout } from '@/components/SimpleLayout'
 import lidlyLogo from '@/images/logos/lidly.png'
+import vezLogo from '@/images/logos/vez.svg'
+
+function Collaborator({ name, profile }: { name: string; profile: string }) {
+  return (
+    <a
+      href={`https://www.linkedin.com/in/${profile}/`}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="pointer-events-auto underline decoration-zinc-400/60 underline-offset-2 hover:text-teal-500"
+    >
+      {name}
+      <span className="sr-only"> on LinkedIn (opens in a new tab)</span>
+    </a>
+  )
+}
 
 const projects = [
   {
@@ -12,8 +27,24 @@ const projects = [
       'Turn your MacBook into an energy efficient remote coding server.',
     link: { href: 'https://github.com/DorukTaneli/lidly', label: 'GitHub' },
     logo: lidlyLogo,
+    logoVariant: 'fullBleed' as const,
     // Fill the tile despite the transparent margins in the macOS icon.
     logoClassName: 'scale-125 bg-[#151515]',
+  },
+  {
+    name: 'Vez',
+    description: (
+      <>
+        <Collaborator name="Kutay" profile="kutaysenses" />,{' '}
+        <Collaborator name="Barış" profile="barisozakar" /> and I set out to
+        build an AI assistant for the University of Amsterdam. Our first shot at
+        a startup.
+      </>
+    ),
+    link: { href: 'https://www.vez.app/', label: 'vez.app' },
+    logo: vezLogo,
+    logoVariant: 'themed' as const,
+    logoClassName: 'translate-x-[1.5px] -translate-y-[1.5px]',
   },
   {
     name: 'Sailing Autopilot',
@@ -49,7 +80,7 @@ function LinkIcon(props: React.ComponentPropsWithoutRef<'svg'>) {
 }
 
 const intro =
-  'A Mac utility, my sailing research, and a party game for friends.'
+  'A Mac utility, our first startup, my sailing research, and a party game for friends.'
 
 export const metadata: Metadata = {
   title: 'Projects',
@@ -65,14 +96,14 @@ export default function Projects() {
       >
         {projects.map((project) => (
           <Card as="li" key={project.name}>
-            {project.logo ? (
+            {project.icon !== undefined ? (
+              <LogoTile icon={project.icon} />
+            ) : (
               <LogoTile
                 logo={project.logo}
-                variant="fullBleed"
+                variant={project.logoVariant}
                 className={project.logoClassName}
               />
-            ) : (
-              <LogoTile icon={project.icon} />
             )}
             <h2 className="mt-6 text-base font-semibold text-zinc-800 dark:text-zinc-100">
               <Card.Link
@@ -84,7 +115,10 @@ export default function Projects() {
                 <span className="sr-only"> (opens in a new tab)</span>
               </Card.Link>
             </h2>
-            <Card.Description>{project.description}</Card.Description>
+            {/* Keep profile links above the card link while letting clicks on the text pass through. */}
+            <div className="pointer-events-none relative z-30">
+              <Card.Description>{project.description}</Card.Description>
+            </div>
             <p className="relative z-10 mt-6 flex text-sm font-medium text-zinc-400 transition group-hover:text-teal-500 dark:text-zinc-200">
               <LinkIcon className="h-6 w-6 flex-none" />
               <span className="ml-2">{project.link.label}</span>
