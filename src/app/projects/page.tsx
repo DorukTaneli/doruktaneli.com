@@ -91,17 +91,15 @@ function LinkIcon(props: React.ComponentPropsWithoutRef<'svg'>) {
   )
 }
 
-const intro =
-  'Sailing projects, a Mac utility, our first startup, and a party game for friends.'
-
 export const metadata: Metadata = {
   title: 'Projects',
-  description: intro,
+  description:
+    'Sailing projects, a Mac utility, our first startup, and a party game for friends.',
 }
 
 export default function Projects() {
   return (
-    <SimpleLayout title="Projects" intro={intro}>
+    <SimpleLayout title="Projects">
       <ul
         role="list"
         className="grid grid-cols-1 gap-x-12 gap-y-16 sm:grid-cols-2 lg:grid-cols-3"
