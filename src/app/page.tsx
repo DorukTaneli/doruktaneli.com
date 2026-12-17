@@ -5,6 +5,7 @@ import clsx from 'clsx'
 import { Button } from '@/components/Button'
 import { Card } from '@/components/Card'
 import { Container } from '@/components/Container'
+import { LogoTile } from '@/components/LogoTile'
 import {
   GitHubIcon,
   InstagramIcon,
@@ -186,33 +187,6 @@ function Newsletter() {
         </Button>
       </div>
     </form>
-  )
-}
-
-function LogoTile({
-  logo,
-  variant,
-  className,
-}: {
-  logo: ImageProps['src']
-  variant?: 'fullBleed'
-  className?: string
-}) {
-  return (
-    <div
-      className={clsx(
-        'relative mt-0.5 flex h-11 w-11 flex-none items-center justify-center overflow-hidden rounded-lg bg-white p-1.5 shadow-md ring-1 shadow-zinc-800/5 ring-zinc-900/10 dark:ring-white/10',
-        variant === 'fullBleed' &&
-          'bg-transparent! p-0! shadow-none! ring-0! outline-0!',
-      )}
-    >
-      <Image
-        src={logo}
-        alt=""
-        sizes="44px"
-        className={clsx('h-full w-full object-contain', className)}
-      />
-    </div>
   )
 }
 
