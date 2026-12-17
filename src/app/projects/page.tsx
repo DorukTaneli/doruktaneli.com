@@ -93,8 +93,7 @@ function LinkIcon(props: React.ComponentPropsWithoutRef<'svg'>) {
 
 export const metadata: Metadata = {
   title: 'Projects',
-  description:
-    'Sailing projects, a Mac utility, our first startup, and a party game for friends.',
+  description: 'A collection of my projects in software and AI.',
 }
 
 export default function Projects() {
