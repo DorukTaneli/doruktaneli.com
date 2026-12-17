@@ -1,4 +1,5 @@
 import { type Metadata } from 'next'
+import Script from 'next/script'
 
 import { Providers } from '@/app/providers'
 import { Layout } from '@/components/Layout'
@@ -32,6 +33,12 @@ export default function RootLayout({
             <Layout>{children}</Layout>
           </div>
         </Providers>
+        <Script
+          src="/u/s.js"
+          data-website-id="8f239d7b-33c9-4c58-a105-f134db635fb2"
+          data-domains="doruktaneli.com,www.doruktaneli.com"
+          strategy="afterInteractive"
+        />
       </body>
     </html>
   )

@@ -6,6 +6,18 @@ const nextConfig = {
   outputFileTracingIncludes: {
     '/articles/*': ['./src/app/articles/**/*.mdx'],
   },
+  async rewrites() {
+    return [
+      {
+        source: '/u/s.js',
+        destination: 'https://stats.doruktaneli.com/script.js',
+      },
+      {
+        source: '/u/api/send',
+        destination: 'https://stats.doruktaneli.com/api/send',
+      },
+    ]
+  },
 }
 
 const withMDX = nextMDX({
