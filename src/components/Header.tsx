@@ -125,7 +125,7 @@ function MobileNavigation(
             <MobileNavItem href="/articles">Articles</MobileNavItem>
             <MobileNavItem href="/projects">Projects</MobileNavItem>
             {/*<MobileNavItem href="/speaking">Speaking</MobileNavItem>*/}
-            {/*<MobileNavItem href="/uses">Uses</MobileNavItem>*/}
+            <MobileNavItem href="/ai-workflow">AI Workflow</MobileNavItem>
           </ul>
         </nav>
       </PopoverPanel>
@@ -147,7 +147,7 @@ function NavItem({
       <Link
         href={href}
         className={clsx(
-          'relative block px-3 py-2 transition',
+          'relative block px-3 py-2 whitespace-nowrap transition',
           isActive
             ? 'text-teal-500 dark:text-teal-400'
             : 'hover:text-teal-500 dark:hover:text-teal-400',
@@ -170,7 +170,7 @@ function DesktopNavigation(props: React.ComponentPropsWithoutRef<'nav'>) {
         <NavItem href="/articles">Articles</NavItem>
         <NavItem href="/projects">Projects</NavItem>
         {/*<NavItem href="/speaking">Speaking</NavItem>*/}
-        {/*<NavItem href="/uses">Uses</NavItem>*/}
+        <NavItem href="/ai-workflow">AI Workflow</NavItem>
       </ul>
     </nav>
   )
