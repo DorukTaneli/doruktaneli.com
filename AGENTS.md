@@ -1,6 +1,7 @@
 # Project instructions
 
 - `/feed.xml` is known to return 500 on Vercel previews. Verify RSS on production.
+- In MDX pages, pass only `children` from the page props to `ArticleLayout`. Spreading all page props forces dynamic rendering.
 
 
 ------------------------------------
