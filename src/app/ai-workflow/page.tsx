@@ -13,11 +13,11 @@ const diagramSizes =
   '(min-width: 1024px) 394px, (min-width: 480px) 448px, 100vw'
 
 export const metadata: Metadata = {
-  title: 'How I code with AI',
+  title: 'AI Workflow',
   description: 'My AI subscriptions, coding tools and skills.',
 }
 
-export default function Uses() {
+export default function AIWorkflow() {
   return (
     <SimpleLayout title="How I code with AI">
       <div className="grid items-center gap-10 lg:grid-cols-[3fr_2fr]">

@@ -8,7 +8,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     '/',
     '/articles',
     '/projects',
-    '/uses',
+    '/ai-workflow',
     ...articles.map(({ slug }) => `/articles/${slug}`),
   ]
 
