@@ -3,20 +3,29 @@ import Script from 'next/script'
 
 import { Providers } from '@/app/providers'
 import { Layout } from '@/components/Layout'
+import {
+  defaultOpenGraph,
+  rssAlternates,
+  siteMetadataBase,
+  siteName,
+} from '@/lib/metadata'
 
 import '@/styles/tailwind.css'
 
 export const metadata: Metadata = {
+  metadataBase: siteMetadataBase,
   title: {
-    template: '%s - Doruk Taneli',
-    default: 'Doruk Taneli - Software and AI Engineer',
+    template: `%s - ${siteName}`,
+    default: `${siteName} - Software and AI Engineer`,
   },
   description:
     'I’m Doruk, Software engineer and AI team lead who takes product ideas from zero to funded teams',
+  openGraph: defaultOpenGraph,
+  twitter: {
+    card: 'summary',
+  },
   alternates: {
-    types: {
-      'application/rss+xml': `${process.env.NEXT_PUBLIC_SITE_URL}/feed.xml`,
-    },
+    types: rssAlternates,
   },
 }
 

@@ -3,6 +3,7 @@ import Image from 'next/image'
 
 import { Section } from '@/components/Section'
 import { SimpleLayout } from '@/components/SimpleLayout'
+import { createPageMetadata } from '@/lib/metadata'
 import modelCycle from './model-cycle.png'
 import modelCycleDark from './model-cycle-dark.png'
 
@@ -12,10 +13,11 @@ const diagramAlt =
 const diagramSizes =
   '(min-width: 1024px) 394px, (min-width: 480px) 448px, 100vw'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = createPageMetadata({
+  path: '/ai-workflow',
   title: 'AI Workflow',
   description: 'My AI subscriptions, coding tools and skills.',
-}
+})
 
 export default function AIWorkflow() {
   return (

@@ -1,3 +1,4 @@
+import { type Metadata } from 'next'
 import Image, { type ImageProps } from 'next/image'
 import Link from 'next/link'
 import clsx from 'clsx'
@@ -30,6 +31,9 @@ import image4 from '@/images/photos/image-4.jpg'
 import image5 from '@/images/photos/image-5.jpg'
 import { type ArticleWithSlug, getAllArticles } from '@/lib/articles'
 import { formatDate } from '@/lib/formatDate'
+import { createPageMetadata } from '@/lib/metadata'
+
+export const metadata: Metadata = createPageMetadata({ path: '/' })
 
 function MailIcon(props: React.ComponentPropsWithoutRef<'svg'>) {
   return (
