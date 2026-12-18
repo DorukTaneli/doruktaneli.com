@@ -6,6 +6,7 @@ import { SimpleLayout } from '@/components/SimpleLayout'
 import lidlyLogo from '@/images/logos/lidly.png'
 import vezLogo from '@/images/logos/vez.svg'
 import windPatternsLogo from '@/images/logos/windpatterns.png'
+import { createPageMetadata } from '@/lib/metadata'
 
 function Collaborator({ name, profile }: { name: string; profile: string }) {
   return (
@@ -91,10 +92,11 @@ function LinkIcon(props: React.ComponentPropsWithoutRef<'svg'>) {
   )
 }
 
-export const metadata: Metadata = {
+export const metadata: Metadata = createPageMetadata({
+  path: '/projects',
   title: 'Projects',
   description: 'A collection of my projects in software and AI.',
-}
+})
 
 export default function Projects() {
   return (

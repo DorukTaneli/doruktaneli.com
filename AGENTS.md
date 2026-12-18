@@ -2,6 +2,7 @@
 
 - `/feed.xml` is known to return 500 on Vercel previews. Verify RSS on production.
 - In MDX pages, pass only `children` from the page props to `ArticleLayout`. Spreading all page props forces dynamic rendering.
+- Use `createPageMetadata` or `createArticleMetadata` (`src/lib/metadata.ts`) for new public routes to preserve root RSS/OG defaults, and add non-article routes to `src/app/sitemap.ts`.
 
 
 ------------------------------------
