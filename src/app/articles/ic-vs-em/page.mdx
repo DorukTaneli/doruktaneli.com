@@ -13,7 +13,9 @@ export const metadata = {
     description: article.description,
 }
 
-export default (props) => <ArticleLayout article={article} {...props} />
+export default ({ children }) => (
+  <ArticleLayout article={article}>{children}</ArticleLayout>
+)
 
 There are two main ways of doing agentic programming.
 

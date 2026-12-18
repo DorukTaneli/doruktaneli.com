@@ -13,7 +13,9 @@ export const metadata = {
     description: article.description,
 }
 
-export default (props) => <ArticleLayout article={article} {...props} />
+export default ({ children }) => (
+  <ArticleLayout article={article}>{children}</ArticleLayout>
+)
 
 Serving LLMs to teach children languages looks simple at first. The child writes something, the model replies, and the child learns. But once the user is a child, the product bar changes.
 
