@@ -1,18 +1,18 @@
-import { ArticleLayout } from '@/components/ArticleLayout'
-import { createArticleMetadata } from '@/lib/metadata'
+import { PostLayout } from '@/components/PostLayout'
+import { createPostMetadata } from '@/lib/metadata'
 import img from './the-ai-agent-stack-explained.jpg'
 
-export const article = {
+export const post = {
   author: 'Doruk Taneli',
   date: '2026-06-21',
   title: 'EGO: A Simple Production Checklist for AI Agents',
   description: 'Evaluation, Guardrails, Observability',
 }
 
-export const metadata = createArticleMetadata('ego', article)
+export const metadata = createPostMetadata('ego', post)
 
 export default ({ children }) => (
-  <ArticleLayout article={article}>{children}</ArticleLayout>
+  <PostLayout post={post}>{children}</PostLayout>
 )
 
 Most AI agent diagrams focus on models, memory, tools, and runtimes.

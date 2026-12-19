@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 
 import avatarImage from '@/images/avatar.jpg'
-import type { Article } from '@/lib/articles'
+import type { Post } from '@/lib/posts'
 
 export const siteName = 'Doruk Taneli'
 
@@ -50,15 +50,23 @@ export function createPageMetadata({
   }
 }
 
-export function createArticleMetadata(
+export function createPostMetadata(
   slug: string,
-  article: Article,
+  post: Post,
+  options?: {
+    image?: {
+      url: string
+      width?: number
+      height?: number
+      alt?: string
+    }
+  },
 ): Metadata {
-  const path = `/articles/${slug}`
+  const path = `/posts/${slug}`
   return {
-    title: article.title,
-    description: article.description,
-    authors: [{ name: article.author }],
+    title: post.title,
+    description: post.description,
+    authors: [{ name: post.author }],
     alternates: {
       canonical: path,
       types: rssAlternates,
@@ -67,7 +75,8 @@ export function createArticleMetadata(
       ...defaultOpenGraph,
       type: 'article',
       url: path,
-      publishedTime: article.date,
+      publishedTime: post.date,
+      ...(options?.image ? { images: [options.image] } : {}),
     },
   }
 }
