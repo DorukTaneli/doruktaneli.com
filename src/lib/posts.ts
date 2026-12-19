@@ -9,6 +9,7 @@ export interface Post {
   date: string
   type?: PostType
   thumbnail?: string
+  duration?: string
 }
 
 export interface PostWithSlug extends Post {
