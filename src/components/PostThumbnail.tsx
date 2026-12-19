@@ -25,18 +25,15 @@ export function PostThumbnail({
   return (
     <div
       className={clsx(
-        'relative z-10 aspect-9/16 w-[68px] flex-none overflow-hidden rounded-lg bg-zinc-900 shadow-sm ring-1 ring-zinc-900/10 dark:ring-white/10',
-        compactOnDesktop && 'md:w-[56px]',
+        'relative z-10 aspect-9/16 w-[76px] flex-none overflow-hidden rounded-lg bg-zinc-900 shadow-sm ring-1 ring-zinc-900/10 dark:ring-white/10',
+        compactOnDesktop ? 'md:-my-2.5 md:w-[68px]' : 'sm:-my-2 sm:w-[84px]',
       )}
     >
-      <Image src={src} alt={alt} fill sizes="68px" className="object-cover" />
+      <Image src={src} alt={alt} fill sizes="84px" className="object-cover" />
       {isVideo && (
         <span
           aria-hidden="true"
-          className={clsx(
-            'absolute bottom-1.5 left-1/2 inline-flex -translate-x-1/2 items-center gap-0.5 rounded-full bg-zinc-950/85 px-1.5 py-0.5 text-[9.5px] leading-none font-semibold whitespace-nowrap text-white shadow-sm ring-1 ring-white/40 backdrop-blur-xs',
-            compactOnDesktop && 'md:bottom-1 md:px-1.25 md:text-[8.5px]',
-          )}
+          className="absolute bottom-1.5 left-1/2 inline-flex -translate-x-1/2 items-center gap-0.5 rounded-full bg-zinc-950/85 px-1.5 py-0.5 text-[9.5px] leading-none font-semibold whitespace-nowrap text-white shadow-sm ring-1 ring-white/40 backdrop-blur-xs"
         >
           <PlayIcon className="h-2 w-2 flex-none fill-white" />
           {duration && <span>{duration}</span>}
