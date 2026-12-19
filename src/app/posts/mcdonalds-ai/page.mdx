@@ -1,0 +1,39 @@
+import { PostLayout } from '@/components/PostLayout'
+import { Video } from '@/components/Video'
+import { createPostMetadata } from '@/lib/metadata'
+
+export const post = {
+  author: 'Doruk Taneli',
+  date: '2026-11-16',
+  title: "McDonald's Fumbled Their AI Rollout",
+  description: 'And what to do instead',
+  type: 'video',
+}
+
+export const metadata = createPostMetadata('mcdonalds-ai', post, {
+  image: {
+    url: '/videos/mcdonalds-ai-poster.jpg',
+    width: 720,
+    height: 1280,
+    alt: post.title,
+  },
+})
+
+export default ({ children }) => <PostLayout post={post}>{children}</PostLayout>
+
+<Video
+  src="/videos/mcdonalds-ai.mp4"
+  poster="/videos/mcdonalds-ai-poster.jpg"
+  aspect="portrait"
+  title={post.title}
+/>
+
+<p>
+  <a
+    href="https://www.linkedin.com/posts/doruktaneli_mcdonalds-fumbled-the-bag-with-their-ai-activity-7528037369581559808-kf-r"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    Discuss on LinkedIn
+  </a>
+</p>

@@ -1,18 +1,18 @@
-import { ArticleLayout } from '@/components/ArticleLayout'
-import { createArticleMetadata } from '@/lib/metadata'
+import { PostLayout } from '@/components/PostLayout'
+import { createPostMetadata } from '@/lib/metadata'
 import img from './ic-vs-em-way-of-agentic-programming.png'
 
-export const article = {
-    author: 'Doruk Taneli',
-    date: '2026-06-29',
-    title: 'IC vs EM Way of Agentic Programming',
-    description: 'Two main ways of agentic programming',
+export const post = {
+  author: 'Doruk Taneli',
+  date: '2026-06-29',
+  title: 'IC vs EM Way of Agentic Programming',
+  description: 'Two main ways of agentic programming',
 }
 
-export const metadata = createArticleMetadata('ic-vs-em', article)
+export const metadata = createPostMetadata('ic-vs-em', post)
 
 export default ({ children }) => (
-  <ArticleLayout article={article}>{children}</ArticleLayout>
+  <PostLayout post={post}>{children}</PostLayout>
 )
 
 There are two main ways of doing agentic programming.
