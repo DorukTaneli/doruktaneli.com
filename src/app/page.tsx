@@ -139,8 +139,8 @@ function ArrowDownIcon(props: React.ComponentPropsWithoutRef<'svg'>) {
 function Post({ post }: { post: PostWithSlug }) {
   return (
     <Card as="article">
-      <div className="flex w-full items-center justify-between gap-4 sm:justify-start sm:gap-8">
-        <div className="flex min-w-0 flex-1 flex-col items-start sm:flex-initial">
+      <div className="flex w-full items-center justify-between gap-6 sm:pr-8">
+        <div className="flex min-w-0 flex-1 flex-col items-start">
           <Card.Title href={`/posts/${post.slug}`}>{post.title}</Card.Title>
           <Card.Eyebrow as="time" dateTime={post.date} decorate>
             {formatDate(post.date)}

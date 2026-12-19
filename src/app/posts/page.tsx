@@ -11,8 +11,8 @@ function Post({ post }: { post: PostWithSlug }) {
   return (
     <article className="md:grid md:grid-cols-4 md:items-baseline">
       <Card className="md:col-span-3">
-        <div className="flex w-full items-center justify-between gap-4 sm:justify-start sm:gap-8">
-          <div className="flex min-w-0 flex-1 flex-col items-start sm:flex-initial">
+        <div className="flex w-full items-center justify-between gap-6 md:pr-20">
+          <div className="flex min-w-0 flex-1 flex-col items-start">
             <Card.Title href={`/posts/${post.slug}`}>{post.title}</Card.Title>
             <Card.Eyebrow
               as="time"
