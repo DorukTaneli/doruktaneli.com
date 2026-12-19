@@ -1,22 +1,22 @@
 import type { MetadataRoute } from 'next'
 
-import { getAllArticles } from '@/lib/articles'
+import { getAllPosts } from '@/lib/posts'
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const articles = await getAllArticles()
+  const posts = await getAllPosts()
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL
-  const latestArticleDate = articles[0]?.date
+  const latestPostDate = posts[0]?.date
 
   const entries: Array<{ path: string; lastModified?: string }> = [
     { path: '/' },
     {
-      path: '/articles',
-      ...(latestArticleDate ? { lastModified: latestArticleDate } : {}),
+      path: '/posts',
+      ...(latestPostDate ? { lastModified: latestPostDate } : {}),
     },
     { path: '/projects' },
     { path: '/ai-workflow' },
-    ...articles.map(({ slug, date }) => ({
-      path: `/articles/${slug}`,
+    ...posts.map(({ slug, date }) => ({
+      path: `/posts/${slug}`,
       lastModified: date,
     })),
   ]
