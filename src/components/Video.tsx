@@ -29,7 +29,7 @@ export function Video({
         preload="metadata"
         poster={poster}
         aria-label={title}
-        className="h-full w-full object-cover"
+        className="h-full w-full object-contain"
       >
         <source src={src} type="video/mp4" />
         <p className="p-4 text-sm text-zinc-300">

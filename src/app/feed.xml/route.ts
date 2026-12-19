@@ -2,6 +2,8 @@ import assert from 'assert'
 import * as cheerio from 'cheerio'
 import { Feed } from 'feed'
 
+const legacyArticleIds = new Set(['ego', 'ic-vs-em', 'llms-and-children'])
+
 export async function GET(req: Request) {
   let siteUrl = process.env.NEXT_PUBLIC_SITE_URL
 
@@ -40,10 +42,24 @@ export async function GET(req: Request) {
     let $ = cheerio.load(html)
 
     let publicUrl = `${siteUrl}/posts/${id}`
+    let itemId = legacyArticleIds.has(id)
+      ? `${siteUrl}/articles/${id}`
+      : publicUrl
     let article = $('article').first()
     let title = article.find('h1').first().text()
     let date = article.find('time').first().attr('datetime')
-    let content = article.find('[data-mdx-content]').first().html()
+    let contentEl = article.find('[data-mdx-content]').first()
+
+    for (let attr of ['src', 'href', 'poster'] as const) {
+      contentEl.find(`[${attr}]`).each((_, el) => {
+        let val = $(el).attr(attr)
+        if (val && val.startsWith('/') && !val.startsWith('//')) {
+          $(el).attr(attr, new URL(val, siteUrl).href)
+        }
+      })
+    }
+
+    let content = contentEl.html()
 
     assert(typeof title === 'string')
     assert(typeof date === 'string')
@@ -51,7 +67,7 @@ export async function GET(req: Request) {
 
     feed.addItem({
       title,
-      id: publicUrl,
+      id: itemId,
       link: publicUrl,
       content,
       author: [author],
