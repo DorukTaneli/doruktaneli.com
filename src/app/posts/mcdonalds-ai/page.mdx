@@ -8,11 +8,12 @@ export const post = {
   title: "McDonald's Fumbled Their AI Rollout",
   description: 'And what to do instead',
   type: 'video',
+  thumbnail: '/videos/mcdonalds-ai-poster.jpg',
 }
 
 export const metadata = createPostMetadata('mcdonalds-ai', post, {
   image: {
-    url: '/videos/mcdonalds-ai-poster.jpg',
+    url: post.thumbnail,
     width: 720,
     height: 1280,
     alt: post.title,
@@ -23,7 +24,7 @@ export default ({ children }) => <PostLayout post={post}>{children}</PostLayout>
 
 <Video
   src="/videos/mcdonalds-ai.mp4"
-  poster="/videos/mcdonalds-ai-poster.jpg"
+  poster={post.thumbnail}
   aspect="portrait"
   title={post.title}
 />

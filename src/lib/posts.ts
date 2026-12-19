@@ -8,6 +8,7 @@ export interface Post {
   author: string
   date: string
   type?: PostType
+  thumbnail?: string
 }
 
 export interface PostWithSlug extends Post {

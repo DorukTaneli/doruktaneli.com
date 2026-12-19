@@ -7,6 +7,7 @@ import { Button } from '@/components/Button'
 import { Card } from '@/components/Card'
 import { Container } from '@/components/Container'
 import { LogoTile } from '@/components/LogoTile'
+import { PostThumbnail } from '@/components/PostThumbnail'
 import {
   GitHubIcon,
   InstagramIcon,
@@ -138,12 +139,23 @@ function ArrowDownIcon(props: React.ComponentPropsWithoutRef<'svg'>) {
 function Post({ post }: { post: PostWithSlug }) {
   return (
     <Card as="article">
-      <Card.Title href={`/posts/${post.slug}`}>{post.title}</Card.Title>
-      <Card.Eyebrow as="time" dateTime={post.date} decorate>
-        {formatDate(post.date)}
-      </Card.Eyebrow>
-      <Card.Description>{post.description}</Card.Description>
-      <Card.Cta>{getPostCta(post)}</Card.Cta>
+      <div className="flex w-full items-center justify-between gap-6">
+        <div className="flex min-w-0 flex-1 flex-col items-start">
+          <Card.Title href={`/posts/${post.slug}`}>{post.title}</Card.Title>
+          <Card.Eyebrow as="time" dateTime={post.date} decorate>
+            {formatDate(post.date)}
+          </Card.Eyebrow>
+          <Card.Description>{post.description}</Card.Description>
+          <Card.Cta>{getPostCta(post)}</Card.Cta>
+        </div>
+        {post.thumbnail && (
+          <PostThumbnail
+            src={post.thumbnail}
+            alt=""
+            isVideo={post.type === 'video'}
+          />
+        )}
+      </div>
     </Card>
   )
 }

@@ -1,6 +1,7 @@
 import { type Metadata } from 'next'
 
 import { Card } from '@/components/Card'
+import { PostThumbnail } from '@/components/PostThumbnail'
 import { SimpleLayout } from '@/components/SimpleLayout'
 import { type PostWithSlug, getAllPosts, getPostCta } from '@/lib/posts'
 import { formatDate } from '@/lib/formatDate'
@@ -10,17 +11,28 @@ function Post({ post }: { post: PostWithSlug }) {
   return (
     <article className="md:grid md:grid-cols-4 md:items-baseline">
       <Card className="md:col-span-3">
-        <Card.Title href={`/posts/${post.slug}`}>{post.title}</Card.Title>
-        <Card.Eyebrow
-          as="time"
-          dateTime={post.date}
-          className="md:hidden"
-          decorate
-        >
-          {formatDate(post.date)}
-        </Card.Eyebrow>
-        <Card.Description>{post.description}</Card.Description>
-        <Card.Cta>{getPostCta(post)}</Card.Cta>
+        <div className="flex w-full items-center justify-between gap-6">
+          <div className="flex min-w-0 flex-1 flex-col items-start">
+            <Card.Title href={`/posts/${post.slug}`}>{post.title}</Card.Title>
+            <Card.Eyebrow
+              as="time"
+              dateTime={post.date}
+              className="md:hidden"
+              decorate
+            >
+              {formatDate(post.date)}
+            </Card.Eyebrow>
+            <Card.Description>{post.description}</Card.Description>
+            <Card.Cta>{getPostCta(post)}</Card.Cta>
+          </div>
+          {post.thumbnail && (
+            <PostThumbnail
+              src={post.thumbnail}
+              alt=""
+              isVideo={post.type === 'video'}
+            />
+          )}
+        </div>
       </Card>
       <Card.Eyebrow
         as="time"
