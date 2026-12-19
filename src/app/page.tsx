@@ -490,9 +490,9 @@ export default async function Home() {
           <div className="mt-6 space-y-4 text-base text-zinc-600 dark:text-zinc-400">
             <p>I&#39;m a Software and AI Engineer based in Berlin.</p>
             <p>
-              Previously at Akelius Languages, I started the AI initiative from
-              scratch and built the first version. I secured funding by
-              demonstrating user adoption, then hired and led the AI team.
+              Previously at Akelius, I started the AI initiative from scratch
+              and built the first version. I secured funding by demonstrating
+              user adoption, then hired and led the AI team.
             </p>
             <p>
               I&#39;m also a six-time Turkish sailing champion and a former member
