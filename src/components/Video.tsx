@@ -1,5 +1,58 @@
 import clsx from 'clsx'
 
+export function VideoJsonLd({
+  title,
+  description,
+  author,
+  date,
+  src,
+  poster,
+  durationIso,
+  transcript,
+}: {
+  title: string
+  description: string
+  author: string
+  date: string
+  src: string
+  poster: string
+  durationIso: string
+  transcript: string
+}) {
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL
+  const resolveUrl = (path: string) =>
+    siteUrl ? new URL(path, siteUrl).href : path
+
+  const uploadDate = /^\d{4}-\d{2}-\d{2}$/.test(date)
+    ? `${date}T00:00:00Z`
+    : date
+
+  const schema = {
+    '@context': 'https://schema.org',
+    '@type': 'VideoObject',
+    name: title,
+    description,
+    thumbnailUrl: resolveUrl(poster),
+    contentUrl: resolveUrl(src),
+    uploadDate,
+    duration: durationIso,
+    transcript,
+    author: {
+      '@type': 'Person',
+      name: author,
+    },
+  }
+
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{
+        __html: JSON.stringify(schema).replace(/</g, '\\u003c'),
+      }}
+    />
+  )
+}
+
 export function Video({
   src,
   poster,
