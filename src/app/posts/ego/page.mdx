@@ -1,3 +1,4 @@
+import { PostJsonLd } from '@/components/PostJsonLd'
 import { PostLayout } from '@/components/PostLayout'
 import { createPostMetadata } from '@/lib/metadata'
 import img from './the-ai-agent-stack-explained.jpg'
@@ -7,19 +8,34 @@ export const post = {
   date: '2026-06-21',
   title: 'EGO: A Simple Production Checklist for AI Agents',
   description: 'Evaluation, Guardrails, Observability',
+  seoDescription:
+    'Moving AI agents from demo to production requires three cross-cutting layers: Evaluation, Guardrails, and Observability (EGO).',
 }
 
-export const metadata = createPostMetadata('ego', post)
+export const metadata = createPostMetadata('ego', post, {
+  image: {
+    url: img.src,
+    width: img.width,
+    height: img.height,
+    alt: 'The AI agent stack diagram highlighting Evaluation, Guardrails, and Observability',
+  },
+})
 
 export default ({ children }) => (
-  <PostLayout post={post}>{children}</PostLayout>
+  <>
+    <PostJsonLd slug="ego" post={post} image={img.src} />
+    <PostLayout post={post}>{children}</PostLayout>
+  </>
 )
 
 Most AI agent diagrams focus on models, memory, tools, and runtimes.
 
 That is useful, but when moving from a demo to production, I find the bottom layer more important: the cross-cutting systems that help you monitor, evaluate, debug, and keep the agent safe.
 
-<Image src={img} alt="" />
+<Image
+  src={img}
+  alt="The AI agent stack diagram highlighting Evaluation, Guardrails, and Observability"
+/>
 
 I like to summarize this layer as **EGO**:
 

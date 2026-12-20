@@ -1,6 +1,7 @@
 'use client'
 
 import { useContext } from 'react'
+import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 
 import { AppContext } from '@/app/providers'
@@ -51,13 +52,21 @@ export function PostLayout({
               <h1 className="mt-6 text-4xl font-bold tracking-tight text-balance text-zinc-800 sm:text-5xl dark:text-zinc-100">
                 {post.title}
               </h1>
-              <time
-                dateTime={post.date}
-                className="order-first flex items-center text-base text-zinc-400 dark:text-zinc-500"
-              >
+              <div className="order-first flex items-center text-base text-zinc-400 dark:text-zinc-500">
                 <span className="h-4 w-0.5 rounded-full bg-zinc-200 dark:bg-zinc-500" />
-                <span className="ml-3">{formatDate(post.date)}</span>
-              </time>
+                <time dateTime={post.date} className="ml-3">
+                  {formatDate(post.date)}
+                </time>
+                <span className="mx-2" aria-hidden="true">
+                  &middot;
+                </span>
+                <Link
+                  href="/"
+                  className="text-zinc-600 underline decoration-zinc-400/50 underline-offset-2 transition hover:text-teal-500 dark:text-zinc-400 dark:hover:text-teal-400"
+                >
+                  {post.author}
+                </Link>
+              </div>
             </header>
             <Prose className="mt-8" data-mdx-content>
               {children}

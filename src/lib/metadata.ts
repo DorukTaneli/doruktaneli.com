@@ -63,9 +63,14 @@ export function createPostMetadata(
   },
 ): Metadata {
   const path = `/posts/${slug}`
+  const description = post.seoDescription ?? post.description
+  const isLandscapeImage =
+    options?.image?.width !== undefined &&
+    options?.image?.height !== undefined &&
+    options.image.width > options.image.height
   return {
     title: post.title,
-    description: post.description,
+    description,
     authors: [{ name: post.author }],
     alternates: {
       canonical: path,
@@ -78,5 +83,6 @@ export function createPostMetadata(
       publishedTime: post.date,
       ...(options?.image ? { images: [options.image] } : {}),
     },
+    ...(isLandscapeImage ? { twitter: { card: 'summary_large_image' } } : {}),
   }
 }

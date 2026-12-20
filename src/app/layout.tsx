@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     template: `%s - ${siteName}`,
     default: `${siteName} - Software and AI Engineer`,
   },
-  description: 'I’m Doruk, a Software and AI Engineer based in Berlin.',
+  description: 'I’m Doruk Taneli, a Software and AI Engineer based in Berlin.',
   openGraph: defaultOpenGraph,
   twitter: {
     card: 'summary',

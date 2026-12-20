@@ -18,7 +18,8 @@ export async function GET(req: Request) {
 
   let feed = new Feed({
     title: author.name,
-    description: 'Posts on software, AI, and productivity.',
+    description:
+      'My articles and videos on AI agents, software engineering, coding workflows, and productivity.',
     author,
     id: siteUrl,
     link: siteUrl,

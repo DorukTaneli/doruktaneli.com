@@ -20,6 +20,7 @@ export function VideoJsonLd({
   transcript: string
 }) {
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL
+  const rootUrl = siteUrl ? new URL('/', siteUrl).href : undefined
   const resolveUrl = (path: string) =>
     siteUrl ? new URL(path, siteUrl).href : path
 
@@ -39,6 +40,7 @@ export function VideoJsonLd({
     transcript,
     author: {
       '@type': 'Person',
+      ...(rootUrl ? { '@id': `${rootUrl}#person`, url: rootUrl } : {}),
       name: author,
     },
   }

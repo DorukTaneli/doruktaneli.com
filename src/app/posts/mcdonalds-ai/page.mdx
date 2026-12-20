@@ -8,6 +8,8 @@ export const post = {
   date: '2026-11-16',
   title: "McDonald's Fumbled Their AI Rollout",
   description: 'And what to do instead',
+  seoDescription:
+    "Why McDonald's AI drive-thru rollout failed and how real-world evals, human fallback, and gradual monitoring prevent AI disasters.",
   type: 'video',
   thumbnail: '/videos/mcdonalds-ai-poster.jpg',
   duration: '0:33',
@@ -36,7 +38,7 @@ export default ({ children }) => (
   <>
     <VideoJsonLd
       title={post.title}
-      description={post.description}
+      description={post.seoDescription}
       author={post.author}
       date={post.date}
       src={videoSrc}

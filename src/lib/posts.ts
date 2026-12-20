@@ -5,6 +5,7 @@ export type PostType = 'article' | 'video'
 export interface Post {
   title: string
   description: string
+  seoDescription?: string
   author: string
   date: string
   type?: PostType

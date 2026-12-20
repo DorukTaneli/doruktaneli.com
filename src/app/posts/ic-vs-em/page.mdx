@@ -1,3 +1,4 @@
+import { PostJsonLd } from '@/components/PostJsonLd'
 import { PostLayout } from '@/components/PostLayout'
 import { createPostMetadata } from '@/lib/metadata'
 import img from './ic-vs-em-way-of-agentic-programming.png'
@@ -7,12 +8,24 @@ export const post = {
   date: '2026-06-29',
   title: 'IC vs EM Way of Agentic Programming',
   description: 'Two main ways of agentic programming',
+  seoDescription:
+    'Comparing two styles of agentic programming: steering closely like an IC vs. delegating parallel coding threads like an Engineering Manager.',
 }
 
-export const metadata = createPostMetadata('ic-vs-em', post)
+export const metadata = createPostMetadata('ic-vs-em', post, {
+  image: {
+    url: img.src,
+    width: img.width,
+    height: img.height,
+    alt: 'IC vs EM Way of Agentic Programming',
+  },
+})
 
 export default ({ children }) => (
-  <PostLayout post={post}>{children}</PostLayout>
+  <>
+    <PostJsonLd slug="ic-vs-em" post={post} image={img.src} />
+    <PostLayout post={post}>{children}</PostLayout>
+  </>
 )
 
 There are two main ways of doing agentic programming.

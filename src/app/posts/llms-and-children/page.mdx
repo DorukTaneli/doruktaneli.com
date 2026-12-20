@@ -1,3 +1,4 @@
+import { PostJsonLd } from '@/components/PostJsonLd'
 import { PostLayout } from '@/components/PostLayout'
 import { createPostMetadata } from '@/lib/metadata'
 import img from './akelius-languages.webp'
@@ -7,12 +8,24 @@ export const post = {
   date: '2026-06-20',
   title: 'Serving LLMs to Children',
   description: 'Lessons from building language-learning AI for kids',
+  seoDescription:
+    'Lessons from building language-learning AI for kids: age-aware evaluation, strict guardrails, and privacy-preserving observability.',
 }
 
-export const metadata = createPostMetadata('llms-and-children', post)
+export const metadata = createPostMetadata('llms-and-children', post, {
+  image: {
+    url: img.src,
+    width: img.width,
+    height: img.height,
+    alt: 'Children using tablets for a language-learning course',
+  },
+})
 
 export default ({ children }) => (
-  <PostLayout post={post}>{children}</PostLayout>
+  <>
+    <PostJsonLd slug="llms-and-children" post={post} image={img.src} />
+    <PostLayout post={post}>{children}</PostLayout>
+  </>
 )
 
 Serving LLMs to teach children languages looks simple at first. The child writes something, the model replies, and the child learns. But once the user is a child, the product bar changes.

@@ -13,6 +13,7 @@ import {
   InstagramIcon,
   LinkedInIcon,
 } from '@/components/SocialIcons'
+import avatarImage from '@/images/avatar.jpg'
 import logoAkelius from '@/images/logos/akelius.jpg'
 import logoCircula from '@/images/logos/circula.jpg'
 import logoCocaCola from '@/images/logos/coca-cola.png'
@@ -34,10 +35,12 @@ import { type PostWithSlug, getAllPosts, getPostCta } from '@/lib/posts'
 import { formatDate } from '@/lib/formatDate'
 import { createPageMetadata, siteMetadataBase, siteName } from '@/lib/metadata'
 
+const homeDescription =
+  'I’m a Software and AI Engineer in Berlin and former Turkish national team sailor. Posts, projects, and my AI workflow.'
+
 export const metadata: Metadata = createPageMetadata({
   path: '/',
-  description:
-    'I’m an AI Engineer at Personio in Berlin, previously leading AI at Akelius. Posts, projects, and how I code with AI.',
+  description: homeDescription,
 })
 
 function MailIcon(props: React.ComponentPropsWithoutRef<'svg'>) {
@@ -478,6 +481,9 @@ const profiles = {
 const siteUrl = siteMetadataBase
   ? new URL('/', siteMetadataBase).href
   : undefined
+const avatarUrl = siteMetadataBase
+  ? new URL(avatarImage.src, siteMetadataBase).href
+  : undefined
 const websiteId = siteUrl ? `${siteUrl}#website` : undefined
 const personId = siteUrl ? `${siteUrl}#person` : undefined
 
@@ -497,8 +503,15 @@ const structuredData = {
       ...(personId ? { '@id': personId } : {}),
       name: siteName,
       ...(siteUrl ? { url: siteUrl } : {}),
-      jobTitle: currentRole.title,
+      ...(avatarUrl ? { image: avatarUrl } : {}),
+      description: homeDescription,
+      jobTitle: 'Software and AI Engineer',
       worksFor: { '@type': 'Organization', name: currentRole.company },
+      homeLocation: { '@type': 'Place', name: 'Berlin, Germany' },
+      alumniOf: {
+        '@type': 'CollegeOrUniversity',
+        name: 'Imperial College London',
+      },
       sameAs: Object.values(profiles),
       knowsAbout: ['Software engineering', 'Artificial intelligence'],
     },
