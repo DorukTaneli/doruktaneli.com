@@ -1,5 +1,6 @@
 import { PostLayout } from '@/components/PostLayout'
-import { Video } from '@/components/Video'
+import { Transcript } from '@/components/Transcript'
+import { Video, VideoJsonLd } from '@/components/Video'
 import { createPostMetadata } from '@/lib/metadata'
 
 export const post = {
@@ -12,6 +13,16 @@ export const post = {
   duration: '0:33',
 }
 
+export const videoSrc = '/videos/mcdonalds-ai.mp4'
+
+export const transcriptParagraphs = [
+  "Your AI strategy shouldn't result in this.",
+  'To prevent this "disaster", first evaluate your system on real-world voice inputs and their expected menu items. Include different accents, languages, and things like road noise.',
+  "As you'll notice in your evals, AI will get some edge cases wrong. Set up human fallback to catch those before they reach the kitchen.",
+  'Then roll out gradually and monitor. Which locations need the most human fallback? Or when do we see the most user frustration? Use this information to continuously improve your system.',
+  "They're trying again next year. Let's see if they get it right this time.",
+]
+
 export const metadata = createPostMetadata('mcdonalds-ai', post, {
   image: {
     url: post.thumbnail,
@@ -21,10 +32,24 @@ export const metadata = createPostMetadata('mcdonalds-ai', post, {
   },
 })
 
-export default ({ children }) => <PostLayout post={post}>{children}</PostLayout>
+export default ({ children }) => (
+  <>
+    <VideoJsonLd
+      title={post.title}
+      description={post.description}
+      author={post.author}
+      date={post.date}
+      src={videoSrc}
+      poster={post.thumbnail}
+      durationIso="PT33S"
+      transcript={transcriptParagraphs.join('\n\n')}
+    />
+    <PostLayout post={post}>{children}</PostLayout>
+  </>
+)
 
 <Video
-  src="/videos/mcdonalds-ai.mp4"
+  src={videoSrc}
   poster={post.thumbnail}
   aspect="portrait"
   title={post.title}
@@ -40,3 +65,9 @@ export default ({ children }) => <PostLayout post={post}>{children}</PostLayout>
     {'LinkedIn'}
   </a>
 </p>
+
+<Transcript>
+  {transcriptParagraphs.map((paragraph, index) => (
+    <p key={index}>{paragraph}</p>
+  ))}
+</Transcript>
