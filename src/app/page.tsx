@@ -32,9 +32,13 @@ import image4 from '@/images/photos/image-4.jpg'
 import image5 from '@/images/photos/image-5.jpg'
 import { type PostWithSlug, getAllPosts, getPostCta } from '@/lib/posts'
 import { formatDate } from '@/lib/formatDate'
-import { createPageMetadata } from '@/lib/metadata'
+import { createPageMetadata, siteMetadataBase, siteName } from '@/lib/metadata'
 
-export const metadata: Metadata = createPageMetadata({ path: '/' })
+export const metadata: Metadata = createPageMetadata({
+  path: '/',
+  description:
+    'I’m an AI Engineer at Personio in Berlin, previously leading AI at Akelius. Posts, projects, and how I code with AI.',
+})
 
 function MailIcon(props: React.ComponentPropsWithoutRef<'svg'>) {
   return (
@@ -471,15 +475,34 @@ const profiles = {
   linkedin: 'https://www.linkedin.com/in/doruktaneli/',
 }
 
-const person = {
+const siteUrl = siteMetadataBase
+  ? new URL('/', siteMetadataBase).href
+  : undefined
+const websiteId = siteUrl ? `${siteUrl}#website` : undefined
+const personId = siteUrl ? `${siteUrl}#person` : undefined
+
+const structuredData = {
   '@context': 'https://schema.org',
-  '@type': 'Person',
-  name: 'Doruk Taneli',
-  url: process.env.NEXT_PUBLIC_SITE_URL,
-  jobTitle: currentRole.title,
-  worksFor: { '@type': 'Organization', name: currentRole.company },
-  sameAs: Object.values(profiles),
-  knowsAbout: ['Software engineering', 'Artificial intelligence'],
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      ...(websiteId ? { '@id': websiteId } : {}),
+      name: siteName,
+      alternateName: 'doruktaneli.com',
+      ...(siteUrl ? { url: siteUrl } : {}),
+      ...(personId ? { author: { '@id': personId } } : {}),
+    },
+    {
+      '@type': 'Person',
+      ...(personId ? { '@id': personId } : {}),
+      name: siteName,
+      ...(siteUrl ? { url: siteUrl } : {}),
+      jobTitle: currentRole.title,
+      worksFor: { '@type': 'Organization', name: currentRole.company },
+      sameAs: Object.values(profiles),
+      knowsAbout: ['Software engineering', 'Artificial intelligence'],
+    },
+  ],
 }
 
 export default async function Home() {
@@ -490,7 +513,7 @@ export default async function Home() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(person).replace(/</g, '\\u003c'),
+          __html: JSON.stringify(structuredData).replace(/</g, '\\u003c'),
         }}
       />
       <Container className="mt-9">

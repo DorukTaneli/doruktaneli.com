@@ -16,7 +16,8 @@ const diagramSizes =
 export const metadata: Metadata = createPageMetadata({
   path: '/ai-workflow',
   title: 'AI Workflow',
-  description: 'My AI subscriptions, coding tools and skills.',
+  description:
+    'How I use ChatGPT, Claude, and Gemini in T3 Code to review each other’s code, plus custom skills and lidly.',
 })
 
 export default function AIWorkflow() {

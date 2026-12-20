@@ -50,7 +50,8 @@ function Post({ post }: { post: PostWithSlug }) {
 export const metadata: Metadata = createPageMetadata({
   path: '/posts',
   title: 'Posts',
-  description: 'Posts on software, AI, and productivity.',
+  description:
+    'My articles and videos on AI agents, software engineering, coding workflows, and productivity.',
 })
 
 export default async function PostsIndex() {

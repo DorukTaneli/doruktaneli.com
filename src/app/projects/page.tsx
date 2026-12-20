@@ -95,7 +95,8 @@ function LinkIcon(props: React.ComponentPropsWithoutRef<'svg'>) {
 export const metadata: Metadata = createPageMetadata({
   path: '/projects',
   title: 'Projects',
-  description: 'A collection of my projects in software and AI.',
+  description:
+    'Software and AI projects I’ve built: WindPatterns, lidly (MacBook remote coding server), and an AI sailing autopilot.',
 })
 
 export default function Projects() {
