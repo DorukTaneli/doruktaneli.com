@@ -3,6 +3,7 @@ import { type Metadata } from 'next'
 import { Card } from '@/components/Card'
 import { LogoTile } from '@/components/LogoTile'
 import { SimpleLayout } from '@/components/SimpleLayout'
+import avatarImage from '@/images/avatar.jpg'
 import lidlyLogo from '@/images/logos/lidly.png'
 import vezLogo from '@/images/logos/vez.svg'
 import windPatternsLogo from '@/images/logos/windpatterns.png'
@@ -78,6 +79,17 @@ const projects = [
       label: 'GitHub',
     },
     icon: '💘',
+  },
+  {
+    name: 'doruktaneli.com',
+    description: 'This website itself :)',
+    link: {
+      href: 'https://github.com/DorukTaneli/doruktaneli.com',
+      label: 'GitHub',
+    },
+    logo: avatarImage,
+    logoVariant: 'themed' as const,
+    logoClassName: 'rounded-full object-cover',
   },
 ]
 
